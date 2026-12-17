@@ -28,6 +28,8 @@ def main() -> None:
     reply = build_reply()
     check(reply)
     os.makedirs("/output", exist_ok=True)
+    # Revision: write exactly the reply, no trailing newline, so the
+    # judged text matches the chat message word for word.
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as fh:
         fh.write(reply)
     print(f"entry.txt written: {len(reply)} chars, {len(reply.split())} words")
