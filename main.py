@@ -16,10 +16,17 @@ def build_reply() -> str:
     return f"{RULING} {PENALTY}"
 
 
-def main() -> None:
-    reply = build_reply()
+def check(reply: str) -> None:
+    # Revision: guard every limit in one place, including that the
+    # reply stays a single chat message (no line breaks).
+    assert "\n" not in reply and reply.strip() == reply
     assert 1 <= len(reply) <= 280, len(reply)
     assert len(reply.split()) <= 25, len(reply.split())
+
+
+def main() -> None:
+    reply = build_reply()
+    check(reply)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as fh:
         fh.write(reply)
